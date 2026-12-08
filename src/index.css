@@ -2,16 +2,346 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+:root {
+  /* Petrol ink, signal amber, "approved" mint */
+  --c-bg: 9 22 27;
+  --c-surface: 15 32 38;
+  --c-raised: 21 42 49;
+  --c-line: 38 62 70;
+  --c-ink: 232 239 241;
+  --c-muted: 150 171 178;
+  --c-signal: 255 178 36;
+  --c-approve: 79 214 160;
+  color-scheme: dark;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    margin: 0;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--c-signal) / 0.85);
+    color: rgb(var(--c-bg));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-signal));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-24 sm:py-32;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-semibold tracking-tight sm:text-5xl;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill px-6 text-[0.95rem] font-medium transition-[background-color,color,border-color,transform] duration-200 active:translate-y-px;
+  }
+
+  .btn-primary {
+    @apply bg-signal text-bg hover:bg-white;
+  }
+
+  .btn-ghost {
+    @apply border border-line text-ink hover:border-signal hover:text-signal;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-pill border border-line px-3 py-1 text-sm text-muted transition-colors duration-200;
+  }
+}
+
+/* Blueprint grid behind the hero: static, CSS-only. */
+.hero-grid {
+  background-image:
+    linear-gradient(rgb(var(--c-line) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-line) / 0.35) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 35%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 35%, #000 20%, transparent 75%);
+}
+
+/* Scroll reveal: only active when JS + motion are available (class set in Reveal). */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+
+}
+.js-reveal [data-reveal].is-in {
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  opacity: 1;
+  transform: none;
+}
+
+.js-reveal [data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *:not(.hero-track, .hero-wave), *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Motion is finite or tied to an interaction. */
+.hero-shell {
+  background: radial-gradient(ellipse at 78% 28%, rgb(var(--c-raised) / 0.68), transparent 57%);
+}
+
+.hero-rise {
+  animation: hero-enter 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.hero-accent {
+  color: rgb(var(--c-signal));
+  background: linear-gradient(110deg, #ffe1a2, #ffb224 50%, #ffe5a8);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-proof {
+  background:
+    radial-gradient(circle at center, rgb(var(--c-signal) / 0.12), transparent 60%),
+    linear-gradient(145deg, rgb(var(--c-raised)), rgb(var(--c-bg)));
+}
+
+.proof-number {
+  text-shadow: 0 0 60px rgb(var(--c-signal) / 0.26);
+}
+
+.project-card,
+.about-panel {
+  background: linear-gradient(145deg, rgb(var(--c-surface)), rgb(var(--c-bg)));
+}
+
+.project-card {
+  position: relative;
+  transition: border-color 0.3s, box-shadow 0.35s;
+}
+
+.demo-panel {
+  background: linear-gradient(145deg, rgb(var(--c-bg)), rgb(var(--c-raised) / 0.75));
+  box-shadow: 0 20px 48px -35px #000;
+}
+
+.project-icon {
+  background: rgb(var(--c-signal) / 0.06);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+}
+
+.project-card:focus-within {
+  border-color: rgb(var(--c-signal) / 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    border-color: rgb(var(--c-signal) / 0.45);
+    box-shadow: 0 18px 45px -25px rgb(var(--c-signal) / 0.25);
+  }
+
+  .project-card:hover .project-icon,
+  .project-card:focus-within .project-icon {
+    background-color: rgb(var(--c-signal) / 0.14);
+    transform: translateY(-3px) rotate(-8deg);
+  }
+
+  .btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+.btn svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes log-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise { animation: none !important; }
+  .project-card .project-icon,
+  .btn:hover svg { transform: none; }
+}
+
+.hero-motion {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate(var(--scene-x, 0px), var(--scene-y, 0px));
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-track, .hero-wave {
+  grid-area: 1 / 1;
+  position: relative;
+  pointer-events: none;
+}
+
+.hero-wave {
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 58%, rgb(var(--c-approve) / 0.2) 72%, transparent 78% 87%, rgb(var(--c-signal) / 0.35));
+  mask-image: radial-gradient(transparent 0 28%, #000 61%, transparent 72%);
+  animation: scene-spin 4.6s cubic-bezier(0.25, 0.65, 0.22, 1) both;
+}
+
+.hero-track {
+  width: 82%;
+  aspect-ratio: 2.1;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--track-color) / 0.58);
+  box-shadow: inset 0 0 20px rgb(var(--track-color) / 0.13), 0 0 20px rgb(var(--track-color) / 0.1);
+  transform: rotate(var(--angle));
+  animation: track-spin var(--speed) cubic-bezier(0.22, 0.7, 0.25, 1) both;
+}
+
+.hero-track span {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 0.65rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(var(--track-color));
+  box-shadow: 0 0 10px 2px rgb(var(--track-color)), 0 0 25px rgb(var(--track-color));
+  transform: translate(50%, -50%);
+}
+
+.hero-track-one { --track-color: var(--c-signal); --angle: -24deg; --speed: 4.2s; }
+.hero-track-two { --track-color: var(--c-approve); --angle: 37deg; --speed: 4.6s; width: 73%; animation-direction: reverse; }
+.hero-track-three { --track-color: var(--c-ink); --angle: 85deg; --speed: 4.8s; width: 58%; opacity: 0.37; }
+
+.hero-proof .proof-number {
+  text-shadow: 0 0 22px rgb(var(--c-bg)), 0 0 50px rgb(var(--c-signal) / 0.55);
+}
+
+@keyframes scene-spin { to { transform: rotate(0.65turn); } }
+@keyframes track-spin {
+  from { transform: rotate(var(--angle)); }
+  to { transform: rotate(calc(var(--angle) + 0.72turn)); }
+}
+
+
+.project-preview {
+  --preview-color: var(--c-signal);
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(rgb(var(--c-line) / 0.26) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgb(var(--c-line) / 0.26) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(ellipse at 12% 4%, rgb(var(--preview-color) / 0.18), transparent 80%),
+    rgb(var(--c-bg));
+}
+
+.project-preview[data-project='cashflow'] { --preview-color: var(--c-approve); }
+.project-preview[data-project='price-markdown'] { --preview-color: 143 169 255; }
+
+.project-preview-title { color: rgb(var(--preview-color)); }
+
+.project-preview-row {
+  background: rgb(var(--c-surface) / 0.88);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s;
+}
+
+.project-preview-mark {
+  height: 4px;
+  width: 2.5rem;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgb(var(--preview-color) / 0.55);
+  box-shadow: 0 0 12px rgb(var(--preview-color) / 0.33);
+}
+
+.project-preview-row:nth-child(2) .project-preview-mark { width: 1.5rem; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover .project-preview-row {
+    transform: translateX(3px);
+    border-color: rgb(var(--preview-color) / 0.42);
+  }
+
+  .project-card:hover .project-preview-row:nth-child(2) { transition-delay: 65ms; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-preview::before {
+      position: absolute;
+      inset: -30%;
+      z-index: -1;
+      background: radial-gradient(ellipse at center, rgb(var(--preview-color) / 0.29), transparent 55%);
+      content: '';
+      animation: project-light linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 65%;
+    }
+  }
+}
+
+@keyframes project-light {
+  from { transform: translate(-40%, -30%); }
+  to { transform: translate(40%, 35%); }
+}
+
+/* Reduced motion retains a short color fade on a stationary light layer. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-track { animation: none !important; }
+  .hero-wave { animation: scene-light 4s ease-out both !important; }
+  .hero-motion { transform: none; }
+}
+
+@keyframes scene-light {
+  0% { opacity: 0.25; }
+  45% { opacity: 1; }
+  100% { opacity: 0.58; }
 }
