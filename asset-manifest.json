@@ -1,15 +1,26 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.9c1f7e99.css",
-    "main.js": "/portfolio/static/js/main.00b57bae.js",
+    "main.css": "/portfolio/static/css/main.fc86a44f.css",
+    "main.js": "/portfolio/static/js/main.3ebb3da8.js",
     "static/js/453.635f5f07.chunk.js": "/portfolio/static/js/453.635f5f07.chunk.js",
+    "static/media/bricolage-grotesque-latin-wght-normal.woff2": "/portfolio/static/media/bricolage-grotesque-latin-wght-normal.33dc50de61baed86588e.woff2",
+    "static/media/ibm-plex-sans-latin-600-normal.woff2": "/portfolio/static/media/ibm-plex-sans-latin-600-normal.24bc59b4b4ad02d1666d.woff2",
+    "static/media/ibm-plex-sans-latin-500-normal.woff2": "/portfolio/static/media/ibm-plex-sans-latin-500-normal.fcd7b8c3d12375eedc97.woff2",
+    "static/media/ibm-plex-sans-latin-500-normal.woff": "/portfolio/static/media/ibm-plex-sans-latin-500-normal.4b130dfcfa945eac3e54.woff",
+    "static/media/ibm-plex-sans-latin-600-normal.woff": "/portfolio/static/media/ibm-plex-sans-latin-600-normal.d73e2e25bcd162ae992f.woff",
+    "static/media/ibm-plex-sans-latin-400-normal.woff2": "/portfolio/static/media/ibm-plex-sans-latin-400-normal.3160b5c6767eb4c69c78.woff2",
+    "static/media/ibm-plex-sans-latin-400-normal.woff": "/portfolio/static/media/ibm-plex-sans-latin-400-normal.65b2eda743bf11103476.woff",
+    "static/media/bricolage-grotesque-latin-ext-wght-normal.woff2": "/portfolio/static/media/bricolage-grotesque-latin-ext-wght-normal.b72f594cde289688baed.woff2",
+    "static/media/ibm-plex-mono-latin-400-normal.woff2": "/portfolio/static/media/ibm-plex-mono-latin-400-normal.2b13cc93b07c41b27134.woff2",
+    "static/media/ibm-plex-mono-latin-400-normal.woff": "/portfolio/static/media/ibm-plex-mono-latin-400-normal.12ede62e388083e7c01c.woff",
+    "static/media/bricolage-grotesque-vietnamese-wght-normal.woff2": "/portfolio/static/media/bricolage-grotesque-vietnamese-wght-normal.64dc6fafb7b762f28353.woff2",
     "index.html": "/portfolio/index.html",
-    "main.9c1f7e99.css.map": "/portfolio/static/css/main.9c1f7e99.css.map",
-    "main.00b57bae.js.map": "/portfolio/static/js/main.00b57bae.js.map",
+    "main.fc86a44f.css.map": "/portfolio/static/css/main.fc86a44f.css.map",
+    "main.3ebb3da8.js.map": "/portfolio/static/js/main.3ebb3da8.js.map",
     "453.635f5f07.chunk.js.map": "/portfolio/static/js/453.635f5f07.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.9c1f7e99.css",
-    "static/js/main.00b57bae.js"
+    "static/css/main.fc86a44f.css",
+    "static/js/main.3ebb3da8.js"
   ]
 }
