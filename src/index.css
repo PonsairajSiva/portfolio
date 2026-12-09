@@ -231,6 +231,10 @@
   border-radius: 50%;
   background: conic-gradient(from 0deg, transparent 0 58%, rgb(var(--c-approve) / 0.2) 72%, transparent 78% 87%, rgb(var(--c-signal) / 0.35));
   mask-image: radial-gradient(transparent 0 28%, #000 61%, transparent 72%);
+  opacity: 0.78;
+}
+
+.hero-motion[data-playing] .hero-wave {
   animation: scene-spin 4.6s cubic-bezier(0.25, 0.65, 0.22, 1) both;
 }
 
@@ -241,6 +245,9 @@
   border: 1px solid rgb(var(--track-color) / 0.58);
   box-shadow: inset 0 0 20px rgb(var(--track-color) / 0.13), 0 0 20px rgb(var(--track-color) / 0.1);
   transform: rotate(var(--angle));
+}
+
+.hero-motion[data-playing] .hero-track {
   animation: track-spin var(--speed) cubic-bezier(0.22, 0.7, 0.25, 1) both;
 }
 
@@ -257,14 +264,18 @@
 }
 
 .hero-track-one { --track-color: var(--c-signal); --angle: -24deg; --speed: 4.2s; }
-.hero-track-two { --track-color: var(--c-approve); --angle: 37deg; --speed: 4.6s; width: 73%; animation-direction: reverse; }
+.hero-track-two { --track-color: var(--c-approve); --angle: 37deg; --speed: 4.6s; width: 73%; }
+.hero-motion[data-playing] .hero-track-two { animation-direction: reverse; }
 .hero-track-three { --track-color: var(--c-ink); --angle: 85deg; --speed: 4.8s; width: 58%; opacity: 0.37; }
 
 .hero-proof .proof-number {
   text-shadow: 0 0 22px rgb(var(--c-bg)), 0 0 50px rgb(var(--c-signal) / 0.55);
 }
 
-@keyframes scene-spin { to { transform: rotate(0.65turn); } }
+@keyframes scene-spin {
+  from { opacity: 0.6; transform: rotate(0turn); }
+  to { opacity: 0.95; transform: rotate(0.85turn); }
+}
 @keyframes track-spin {
   from { transform: rotate(var(--angle)); }
   to { transform: rotate(calc(var(--angle) + 0.72turn)); }
@@ -334,8 +345,8 @@
 
 /* Reduced motion retains a short color fade on a stationary light layer. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-track { animation: none !important; }
-  .hero-wave { animation: scene-light 4s ease-out both !important; }
+  .hero-motion:not([data-preview]) .hero-track { animation: none !important; }
+  .hero-motion[data-playing]:not([data-preview]) .hero-wave { animation: scene-light 4s ease-out both !important; }
   .hero-motion { transform: none; }
 }
 

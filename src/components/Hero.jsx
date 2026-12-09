@@ -1,9 +1,14 @@
-import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, MapPin, Play } from 'lucide-react';
+import useInView from '../hooks/useInView';
 import useReducedMotion from '../hooks/useReducedMotion';
 import { profile } from '../data/content';
 
 export default function Hero() {
   const reduced = useReducedMotion();
+  const sceneRef = useRef(null);
+  const sceneVisible = useInView(sceneRef, { threshold: 0.2 });
+  const [sceneReplay, setSceneReplay] = useState(0);
 
   function moveScene(event) {
     if (reduced || event.pointerType !== 'mouse') return;
@@ -43,8 +48,14 @@ export default function Hero() {
           </p>
         </div>
 
-        <div className="hero-rise hero-proof relative isolate grid min-h-[185px] place-items-center overflow-hidden rounded-[2rem] border border-line text-center sm:min-h-[300px] lg:aspect-square" style={{ '--delay': '250ms' }} onPointerMove={moveScene} onPointerLeave={resetScene}>
-          <div className="hero-motion" aria-hidden="true">
+        <div ref={sceneRef} className="hero-rise hero-proof relative isolate grid min-h-[210px] place-items-center overflow-hidden rounded-[2rem] border border-line text-center sm:min-h-[300px] lg:aspect-square" style={{ '--delay': '250ms' }} onPointerMove={moveScene} onPointerLeave={resetScene}>
+          <div
+            key={sceneReplay}
+            className="hero-motion"
+            data-playing={sceneVisible || sceneReplay > 0 ? '' : undefined}
+            data-preview={sceneReplay > 0 ? '' : undefined}
+            aria-hidden="true"
+          >
             <div className="hero-wave" />
             <div className="hero-track hero-track-one"><span /></div>
             <div className="hero-track hero-track-two"><span /></div>
@@ -53,6 +64,14 @@ export default function Hero() {
           <div className="relative px-6">
             <p className="proof-number font-display text-[clamp(5rem,14vw,10rem)] font-semibold leading-[0.85] tracking-[-0.09em] text-signal">{profile.projectCount}</p>
             <p className="mt-4 text-sm font-medium text-ink sm:text-base">Projects worked on</p>
+            <button
+              type="button"
+              onClick={() => setSceneReplay((count) => count + 1)}
+              className="btn btn-ghost mt-4 !min-h-[44px] !px-3 !text-xs"
+            >
+              <Play size={14} aria-hidden="true" />
+              {reduced ? 'Play animation preview' : 'Replay animation'}
+            </button>
           </div>
         </div>
       </div>
