@@ -343,15 +343,26 @@
   to { transform: translate(40%, 35%); }
 }
 
-/* Reduced motion retains a short color fade on a stationary light layer. */
+/* With reduced motion, pulse stationary lights once without moving the orbit. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-motion:not([data-preview]) .hero-track { animation: none !important; }
-  .hero-motion[data-playing]:not([data-preview]) .hero-wave { animation: scene-light 4s ease-out both !important; }
   .hero-motion { transform: none; }
+  .hero-motion[data-playing] .hero-track { animation: none !important; }
+  .hero-motion[data-playing] .hero-wave { animation: scene-light 3.2s ease-in-out both !important; }
+  .hero-motion[data-playing] .hero-track span {
+    animation: marker-light 2.8s ease-in-out var(--marker-delay, 0ms) both !important;
+  }
+  .hero-track-two { --marker-delay: 240ms; }
+  .hero-track-three { --marker-delay: 440ms; }
 }
 
 @keyframes scene-light {
-  0% { opacity: 0.25; }
-  45% { opacity: 1; }
-  100% { opacity: 0.58; }
+  0% { opacity: 0.35; }
+  50% { opacity: 0.95; }
+  100% { opacity: 0.78; }
+}
+
+@keyframes marker-light {
+  0% { opacity: 0.48; box-shadow: 0 0 8px rgb(var(--track-color) / 0.35); }
+  55% { opacity: 1; box-shadow: 0 0 12px 3px rgb(var(--track-color) / 0.9), 0 0 24px rgb(var(--track-color) / 0.65); }
+  100% { opacity: 1; box-shadow: 0 0 10px 2px rgb(var(--track-color)), 0 0 25px rgb(var(--track-color) / 0.33); }
 }
