@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.b91ce8c6.css",
-    "main.js": "/portfolio/static/js/main.9610f79d.js",
+    "main.css": "/portfolio/static/css/main.044e46c7.css",
+    "main.js": "/portfolio/static/js/main.95765e79.js",
     "static/js/206.285a0b6d.chunk.js": "/portfolio/static/js/206.285a0b6d.chunk.js",
     "static/media/bricolage-grotesque-latin-wght-normal.woff2": "/portfolio/static/media/bricolage-grotesque-latin-wght-normal.33dc50de61baed86588e.woff2",
     "static/media/ibm-plex-sans-latin-600-normal.woff2": "/portfolio/static/media/ibm-plex-sans-latin-600-normal.24bc59b4b4ad02d1666d.woff2",
@@ -17,7 +17,7 @@
     "index.html": "/portfolio/index.html"
   },
   "entrypoints": [
-    "static/css/main.b91ce8c6.css",
-    "static/js/main.9610f79d.js"
+    "static/css/main.044e46c7.css",
+    "static/js/main.95765e79.js"
   ]
 }
