@@ -313,18 +313,17 @@
   .project-card:hover .project-preview-row:nth-child(2) { transition-delay: 65ms; }
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .project-preview::before {
-      position: absolute;
-      inset: -30%;
-      z-index: -1;
-      background: radial-gradient(ellipse at center, rgb(var(--preview-color) / 0.29), transparent 55%);
-      content: '';
-      animation: project-light linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 65%;
-    }
+/* Use the existing reveal state so the glow also works without scroll timelines. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .project-card.is-in .project-preview::before {
+    position: absolute;
+    inset: -30%;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, rgb(var(--preview-color) / 0.29), transparent 55%);
+    content: '';
+    animation: project-light 1.25s ease-out both;
+    animation-delay: var(--reveal-delay, 0ms);
+    pointer-events: none;
   }
 }
 

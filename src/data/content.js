@@ -30,12 +30,22 @@ export const about = {
 export const projects = [
   {
     id: 'p2p',
-    name: 'P2P',
-    subtitle: 'Procure-to-Pay supply chain',
+    name: 'Procure-to-Pay Reporting',
+    subtitle: 'SAP integration | Jeyarama Infotech',
     description:
-      'End-to-end procurement workflow with dashboards, role-based approvals, and audit trails.',
-    preview: ['Request', 'Approval', 'Purchase order'],
-    stack: ['EJS', 'Express.js', 'MySQL'],
+      'Our P2P application tracked invoices, stock arrivals, goods receipts, and finance handoffs between purchase order creation in SAP and supplier payment. I focused on reporting and SAP data sync.',
+    contributions: [
+      {
+        title: 'Overall Payables Report',
+        text: 'Worked with Finance and SAP teams to define the report and set up scheduled SAP data sync. Directors used it to plan supplier advances and identify unnecessary payments.',
+      },
+      {
+        title: 'Stock Arrival and GRN Report',
+        text: 'Built a report showing when stock arrived, when the Goods Receipt Note (GRN) was posted, and why it was pending when a reason was recorded. Managers used it to follow up on delays.',
+      },
+    ],
+    preview: ['P2P reporting', 'Supplier payables', 'Stock arrival → goods receipt'],
+    stack: ['EJS', 'Express.js', 'MySQL', 'SAP', 'Cron'],
     links: {},
   },
   {

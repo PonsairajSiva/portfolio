@@ -13,7 +13,7 @@ const icons = {
 };
 
 function ProjectCard({ project, delay }) {
-  const { id, name, subtitle, description, preview, stack = [], links = {} } = project;
+  const { id, name, subtitle, description, contributions, preview, stack = [], links = {} } = project;
   const Icon = icons[id] || Workflow;
   return (
     <Reveal as="article" delay={delay} className="project-card flex flex-col rounded-[1.5rem] border border-line">
@@ -42,6 +42,13 @@ function ProjectCard({ project, delay }) {
         <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight">{name}</h3>
         <p className="mt-2 text-sm font-medium text-signal">{subtitle}</p>
         <p className="mt-4 flex-1 leading-relaxed text-muted">{description}</p>
+        {contributions?.length > 0 && (
+          <ul aria-label="My contributions" className="mt-4 space-y-3 text-sm leading-relaxed text-muted">
+            {contributions.map(({ title, text }) => (
+              <li key={title}><strong className="font-semibold text-ink">{title}:</strong> {text}</li>
+            ))}
+          </ul>
+        )}
         {stack.length > 0 && (
           <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${name} tech stack`}>
             {stack.map((tech) => <li key={tech} className="chip">{tech}</li>)}
